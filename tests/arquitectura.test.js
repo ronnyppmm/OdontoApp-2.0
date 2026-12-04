@@ -71,7 +71,7 @@ srv.listen(0, async () => {
   check('index.html declara una política de seguridad de contenido (CSP)', !!cspM);
   check('CSP: los scripts solo pueden venir de la propia app (sin unsafe-inline ni unsafe-eval)', /^'self'$/.test(dir('script-src').trim()) && !/unsafe/.test(dir('script-src')));
   check('CSP: sin plugins, sin <base> ajeno y sin envío de formularios', dir('object-src') === "'none'" && dir('base-uri') === "'none'" && dir('form-action') === "'none'");
-  check('CSP: la conexión a internet solo se permite a Supabase', /^'self' https:\/\/\*\.supabase\.co wss:\/\/\*\.supabase\.co$/.test(dir('connect-src').trim()));
+  check('CSP: la conexión a internet solo se permite a Supabase y al Worker de cédula', /^'self' https:\/\/\*\.supabase\.co wss:\/\/\*\.supabase\.co https:\/\/odontoapp-cedula\.ronnyppmm\.workers\.dev$/.test(dir('connect-src').trim()));
   check('index.html no carga ningún script de internet', ![...idxH.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].some(m => /^(https?:)?\/\//.test(m[1])));
   check('index.html no tiene scripts en línea', ![...idxH.matchAll(/<script(?![^>]*\ssrc=)[^>]*>/g)].length);
   const sbTag = /<script src="(js\/vendor\/supabase-[\d.]+\.js)" integrity="sha384-([^"]+)"/.exec(idxH);
