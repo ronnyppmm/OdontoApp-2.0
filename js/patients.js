@@ -89,7 +89,7 @@ const Patients=(function(){
   /* ── pantalla ── */
   function formHtml(p){
     p=p||{};var val=function(k){return esc(p[k]==null?'':p[k]);};
-    return '<div class="form-row"><div class="form-group"><label>Nombre completo *</label><input id="f_name" value="'+val('name')+'" placeholder="Ej: Ana López"></div><div class="form-group"><label>Cédula / ID</label><input id="f_ced" value="'+val('cedula')+'"></div></div>'+
+    return '<div class="form-row"><div class="form-group"><label>Nombre completo *</label><input id="f_name" value="'+val('name')+'" placeholder="Ej: Ana López"></div><div class="form-group"><label>Cédula / ID</label><input id="f_ced" value="'+val('cedula')+'">'+(typeof Cedula!=='undefined'?Cedula.controls():'')+'</div></div>'+
     '<div class="form-row"><div class="form-group"><label>Fecha de nacimiento</label><input id="f_birth" type="date" max="'+today()+'" value="'+val('birthdate')+'"></div><div class="form-group"><label>Teléfono</label><input id="f_phone" value="'+val('phone')+'" placeholder="0987-654-321"></div></div>'+
     '<div class="form-row form-full"><div class="form-group"><label>Email</label><input id="f_email" type="email" value="'+val('email')+'" placeholder="correo@ejemplo.com"></div></div>'+
     '<div class="form-row form-full"><div class="form-group"><label>Alergias</label><input id="f_al" value="'+val('alergias')+'" placeholder="Penicilina, látex..."></div></div>'+
