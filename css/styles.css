@@ -1985,3 +1985,33 @@ body.app-locked{overflow:hidden}
 .cal-cell:hover{background:var(--cal-hover,#f0f9ff)}
 .dd-item{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--card)}
 .dd-item:hover{background:var(--bg)}
+
+/* ─── 28. IPHONE / IPAD ─── */
+@supports (height: 100dvh) {
+  body, .app { height: 100dvh; }
+  .modal { max-height: 90dvh; }
+}
+/* zonas seguras (notch y barra de inicio); en escritorio valen 0 */
+.app { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body { background-color: var(--surface-sidebar); }
+.main { background: var(--surface-bg); }
+@supports (padding: max(0px)) {
+  @media (pointer: coarse) {
+    .modal-overlay { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+  }
+}
+/* pantallas táctiles: sin zoom automático (16px) y botones cómodos */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+  .btn-primary, .btn-sec, .btn-sm, .btn-danger, .del-btn, .done-btn, .comp-btn, .tab, .sb-item, .sb-add { min-height: 44px; }
+  .ptw-btn { width: 44px; height: 44px; }
+  [data-action="treatments.toggleTooth"] { width: 40px !important; height: 40px !important; font-size: 13px !important; }
+  button[data-action="agenda.openDetail"] { width: 36px !important; height: 36px !important; }
+  button[data-action="agenda.sendWA"] { min-height: 40px; }
+}
+/* barra lateral angosta: «Backup» e «Importar» uno bajo el otro para que no se salgan */
+@media (max-width: 900px) {
+  div:has(> [data-action="backup.email"]) { flex-direction: column; padding: 0 6px 4px !important; }
+  [data-action="backup.email"], [data-action="backup.import"] { flex: none !important; width: 100%; padding: 6px 0 !important; font-size: 9px !important; }
+  #sbBtn { font-size: 0 !important; min-height: 36px; }
+}
